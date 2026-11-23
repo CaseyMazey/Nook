@@ -161,6 +161,43 @@
 }
 [data-today-style="stube"] #panel-quicknote .panel-header { border-radius: 20px 20px 0 0; }
 
+/* ── Heute: Banner (Grafik-Set „fensternische“) ──────────────── */
+/* Das Bild zeigt Katze und Vorhang genau dort, wo links Begrüßung und
+   Datum stehen — ein halbtransparentes Papier-Etikett hält sie lesbar. */
+[data-today-style="stube"][data-start-header-theme]:not([data-start-header-theme="none"]) #today-main-header {
+  border-radius: 20px;
+  box-shadow: var(--stube-shadow);
+}
+/* Bild linksbündig: so sitzt die Katze rechts neben dem Etikett statt
+   darunter (das Banner ist breiter als hoch, cover beschneidet die Seiten). */
+[data-today-style="stube"][data-start-header-theme="fensternische"] #today-main-header::before {
+  background-position: center, 0% center;
+}
+[data-today-style="stube"][data-start-header-theme]:not([data-start-header-theme="none"]) #today-greeting-block {
+  background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+  border-radius: 16px;
+  padding: 10px 18px 12px;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+}
+[data-today-style="stube"][data-theme-family="dark"][data-start-header-theme]:not([data-start-header-theme="none"]) #today-greeting-block {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+/* ── Kalender-Hero (Grafik-Set „fensternische“) ──────────────── */
+/* Monat, Saison und Satz stehen links auf Vorhang und Wand, bei Nacht
+   auf dem hellen Tagbild: dasselbe Papier-Etikett wie im Heute-Banner. */
+[data-cal-image-theme="fensternische"] #cal-hero-text {
+  align-self: flex-start;
+  max-width: 52%;
+  background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+  border-radius: 16px;
+  padding: 10px 18px 6px;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+}
+[data-cal-image-theme="fensternische"][data-theme-family="dark"] #cal-hero-text {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
 /* ── Reizarm: keine Textur bei erhöhtem Kontrast ─────────────── */
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
   :root[data-pages-style="stube"] body { background: var(--bg); }

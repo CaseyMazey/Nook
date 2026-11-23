@@ -9,6 +9,8 @@ Modi (aus der Endung von --out abgeleitet, oder per --mode):
   image  .webp/.png  Flux (fast = flux-schnell, pro = flux-1.1-pro),
                      optional --transparent: Hintergrund wird entfernt
   svg    .svg        Recraft V3 SVG — echte Vektorgrafik (Icons, Deko)
+  edit   --ref Bild  Flux Kontext Pro: bestehendes Bild gezielt ändern (gleiche
+                     Szene in anderer Jahres-/Tageszeit), ~4 ct pro Bild
 
 Rohdateien + Prompt-Log landen in assets/_raw/ (git- und deploy-ignoriert),
 das fertige, verkleinerte Asset unter --out.
@@ -37,6 +39,9 @@ MODELS = {
     "pro": "black-forest-labs/flux-1.1-pro",
     "svg": "recraft-ai/recraft-v3-svg",
     "remove_bg": "recraft-ai/recraft-remove-background",
+    # Bild-Bearbeitung: --ref <Bild> + Prompt = "ändere X, behalte den Rest".
+    # Nötig für Bildserien mit gleicher Szene (z.B. vier Jahreszeiten).
+    "edit": "black-forest-labs/flux-kontext-pro",
 }
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "assets" / "_raw"
@@ -58,7 +63,9 @@ def token():
 
 
 def api(method, url, body=None, wait=False):
-    headers = {"Authorization": f"Bearer {token()}", "Content-Type": "application/json"}
+    # Eigener User-Agent nötig: Replicate (Cloudflare) blockt die Standardkennung
+    # von urllib mit "error code: 1010".
+    headers = {"Authorization": f"Bearer {token()}", "Content-Type": "application/json", "User-Agent": "nook-gen-image"}
     if wait:
         headers["Prefer"] = "wait=60"
     data = json.dumps(body).encode() if body is not None else None
@@ -146,6 +153,8 @@ def main():
     p.add_argument("--webp-quality", type=int, default=85)
     p.add_argument("--style", default="any", help="nur svg: any, engraving, line_art, line_circuit, linocut")
     p.add_argument("--seed", type=int, help="für reproduzierbare Ergebnisse")
+    p.add_argument("--ref", help="Bearbeitungsmodus: vorhandenes Bild (Pfad); der Prompt beschreibt die ÄNDERUNG "
+                                 "(flux-kontext-pro), Bildmaße und Komposition bleiben erhalten")
     args = p.parse_args()
 
     out = (ROOT / args.out).resolve()
@@ -171,6 +180,22 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
         print(f"Fertig: {out.relative_to(ROOT)} ({len(data) // 1024} KB)")
+    elif args.ref:
+        import base64
+        ref = Path(args.ref).resolve()
+        if not ref.is_file():
+            die(f"--ref nicht gefunden: {args.ref}")
+        mime = "image/webp" if ref.suffix.lower() == ".webp" else "image/png" if ref.suffix.lower() == ".png" else "image/jpeg"
+        data_uri = f"data:{mime};base64," + base64.b64encode(ref.read_bytes()).decode()
+        model = MODELS["edit"]
+        inputs = {"prompt": args.prompt, "input_image": data_uri, "aspect_ratio": "match_input_image", "output_format": "png"}
+        if args.seed is not None:
+            inputs["seed"] = args.seed
+        print(f"Bearbeite {ref.name} mit {model} …")
+        raw = download(run(model, inputs)[0])
+        (RAW_DIR / f"{out.stem}-{stamp}.png").write_bytes(raw)
+        w, h = save_raster(raw, out, args.max_size, args.webp_quality)
+        print(f"Fertig: {out.relative_to(ROOT)} ({w}x{h}, {out.stat().st_size // 1024} KB)")
     else:
         model = MODELS[args.quality]
         inputs = {"prompt": args.prompt, "aspect_ratio": args.aspect, "output_format": "png"}

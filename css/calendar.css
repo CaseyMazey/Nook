@@ -415,6 +415,11 @@
 [data-cal-image-theme="beau"] .cal-hero-summer { --cal-hero-img: url('../assets/themes/beau/summer.webp'); }
 [data-cal-image-theme="beau"] .cal-hero-autumn { --cal-hero-img: url('../assets/themes/beau/fall.webp'); }
 [data-cal-image-theme="beau"] .cal-hero-winter { --cal-hero-img: url('../assets/themes/beau/winter.webp'); }
+/* Cozy: ein Fensterplatz mit Katze — dieselbe Szene in vier Jahreszeiten */
+[data-cal-image-theme="fensternische"] .cal-hero-spring { --cal-hero-img: url('../assets/themes/fensternische/spring.webp'); }
+[data-cal-image-theme="fensternische"] .cal-hero-summer { --cal-hero-img: url('../assets/themes/fensternische/summer.webp'); }
+[data-cal-image-theme="fensternische"] .cal-hero-autumn { --cal-hero-img: url('../assets/themes/fensternische/fall.webp'); }
+[data-cal-image-theme="fensternische"] .cal-hero-winter { --cal-hero-img: url('../assets/themes/fensternische/winter.webp'); }
 [data-cal-image-theme="muster"] .cal-hero-spring { --cal-hero-img: url('../assets/themes/muster/spring.png'); }
 [data-cal-image-theme="muster"] .cal-hero-summer { --cal-hero-img: url('../assets/themes/muster/summer.png'); }
 [data-cal-image-theme="muster"] .cal-hero-autumn { --cal-hero-img: url('../assets/themes/muster/fall.png'); }

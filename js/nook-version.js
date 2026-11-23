@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.27';
+window.NOOK_VERSION = '2026.11.28';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.28',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Eigene Bilder – ein gemütlicher Fensterplatz mit schlafender Katze. Der Kalender zeigt dieselbe Szene im Frühling, Sommer, Herbst und Winter, das Heute-Banner bei Tag und bei Nacht. Dazu ein neues Cozy-Icon.',
+      'Cozy: Begrüßung und Monatstitel stehen auf einem weichen Papier-Etikett und bleiben auf dem Bild gut lesbar.',
+    ],
+  },
   {
     version: '2026.11.27',
     date: '2026-11-23',

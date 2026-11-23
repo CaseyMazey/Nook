@@ -274,8 +274,8 @@ const PRESET_THEMES = [
   // Stilbuch“). Cremeweißes Papier und Leinen, Moos als Akzent, Honig und
   // Holz nur als Materialfarben (Details, später Stil-CSS). Überschriften in
   // Caveat (Handschrift), Fließtext in Nook-Standard. Nachts warmes Braun mit
-  // hellem Moos — dafür onAccent (dunkler Knopftext). Grafik-Set und Material-
-  // Stil folgen in späteren Phasen; bis dahin Standard-Kalenderbilder.
+  // hellem Moos — dafür onAccent (dunkler Knopftext). Material-Stil „stube“
+  // (css/theme-cozy.css), Grafik-Set „fensternische“ (assets/themes/).
   // Nicht verwechseln: das frühere „Cozy“ heißt Standard (IDs light/dark).
   { id: 'preset_cozy', name: 'Cozy', family: 'light',
     coreColors: { bg: '#f3eadb', surface: '#fcf7ec', nav: '#ebdfc8', modal: '#fcf7ec', text: '#2e231b', border: '#a68d6a', accent: '#52694a', quicknote: '#f6ebc9', highlight: '#e7e3ca', wood: '#7b4f38', gold: '#cf9a4a', leaf: '#7d9068', font: DEFAULT_FONT_STACK, headingFont: "'Caveat', cursive", navScale: 1.3, headingScale: 1.25 },
@@ -283,7 +283,7 @@ const PRESET_THEMES = [
     night: { family: 'dark',
       coreColors: { bg: '#1a1310', surface: '#2c2119', nav: '#221913', modal: '#32261d', text: '#f6ead6', border: '#b08d62', accent: '#9db384', onAccent: '#1a1310', quicknote: '#33281a', highlight: '#2b2f22', wood: '#a8694a', gold: '#d9a553', leaf: '#8a9d74', font: DEFAULT_FONT_STACK, headingFont: "'Caveat', cursive", navScale: 1.3, headingScale: 1.25 },
       cardOpacity: 90, fontSize: 102, bg: { source: 'none', size: 'cover', dim: 40 } },
-    calendar: { imageTheme: 'cozy' }, startHeader: { banner: 'none' }, branding: { theme: 'none' }, graphics: { mode: 'custom' },
+    calendar: { imageTheme: 'fensternische' }, startHeader: { banner: 'fensternische' }, branding: { theme: 'fensternische' }, graphics: { mode: 'theme', theme: 'fensternische' },
     today: { style: 'stube' }, pages: { style: 'stube' } },
   // Cotton Candy: Rosa + Babyblau (Navigation). Überarbeitet, weil der
   // ursprüngliche Akzent #f3e2ee auf hellem Grund kaum sichtbar war
@@ -479,6 +479,11 @@ const GRAPHICS_THEMES = [
   // animierte Figur, die beim ersten Öffnen am Tag grüßt (js/theme-companion.js).
   { id: 'beau',      label: 'Beau',      icon: { src: 'assets/themes/beau/icon.png',      type: 'image/png' }, todayStyle: 'beau', pagesStyle: 'beau',
     companion: { name: 'Beau', src: 'assets/themes/beau/companion.gif', alt: 'Beau, ein kleiner schwarzer Kater mit Hexenhut, spielt mit einem Schmetterling' } },
+  // Cozy: „Fensterplatz“ — eine Szene (Fenster, Sitzbank, Katze, Lampe), die
+  // Kalenderbilder zeigen sie in den vier Jahreszeiten, die Banner bei Tag
+  // und Nacht. Per scripts/gen-image.py erzeugt (Basisbild + Bearbeitung
+  // mit --ref, damit die Szene gleich bleibt). Stil „stube“: css/theme-cozy.css.
+  { id: 'fensternische', label: 'Cozy', icon: { src: 'assets/themes/fensternische/icon.png', type: 'image/png' }, todayStyle: 'stube', pagesStyle: 'stube' },
   // Muster: Platzhalter in genau den Größen, die eigene Bilder haben sollten
   // (scripts/gen-muster-assets.py) — Vorlage zum Herunterladen und Übermalen.
   { id: 'muster',    label: 'Muster (Bildgrößen)', icon: { src: 'assets/themes/muster/icon.png', type: 'image/png' }, bgFile: 'background.png' },
