@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.25';
+window.NOOK_VERSION = '2026.11.26';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.26',
+    date: '2026-11-23',
+    items: [
+      'Neues Theme „Cozy“ (Tag und Nacht): Creme, Moos und warmes Braun mit weicher Handschrift für Überschriften. Du findest es unter Einstellungen › Darstellung › Theme.',
+      'Theme-Editor: Neue Schrift „Caveat“ (weiche Handschrift) zur Auswahl.',
+    ],
+  },
   {
     version: '2026.11.25',
     date: '2026-11-23',

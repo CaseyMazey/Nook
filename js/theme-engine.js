@@ -53,6 +53,7 @@ const CUSTOM_THEME_VARS = [
   '--core-nav-bg', '--core-modal-bg', '--core-card-opacity',
   '--font', '--font-heading', '--nav-font-scale', '--heading-font-scale', '--theme-font-scale', '--mono',
   '--material-wood', '--material-gold', '--material-leaf',
+  '--sage-fg',
 ];
 
 // =========================================================================
@@ -90,6 +91,7 @@ const FONT_CATEGORIES = [
     { label: 'Press Start 2P (Pixel)',         stack: "'Press Start 2P', monospace" },
     { label: 'Bangers (Comic)',                stack: "'Bangers', cursive" },
     { label: 'Permanent Marker (Handschrift)', stack: "'Permanent Marker', cursive" },
+    { label: 'Caveat (Handschrift, weich)',    stack: "'Caveat', cursive" },
   ]},
   { label: 'Fantasy', fonts: [
     { label: 'Alegreya (Buch, gut lesbar)', stack: "'Alegreya', Georgia, serif" },
@@ -268,6 +270,20 @@ const PRESET_THEMES = [
     coreColors: { bg: '#1d1a15', surface: '#30291f', nav: '#272219', modal: '#342c21', text: '#f0e5d2', border: '#a58a64', accent: '#78835c', font: DEFAULT_FONT_STACK },
     cardOpacity: 90, fontSize: 100, bg: { source: 'cozy', size: 'cover', dim: 30 },
     calendar: { imageTheme: 'cozy' }, startHeader: { banner: 'cozy' }, branding: { theme: 'cozy' }, graphics: { mode: 'theme', theme: 'cozy' } },
+  // Cozy: das neue, gemütliche Theme (Stilbuch: SecondBrain „Nook - Cozy-
+  // Stilbuch“). Cremeweißes Papier und Leinen, Moos als Akzent, Honig und
+  // Holz nur als Materialfarben (Details, später Stil-CSS). Überschriften in
+  // Caveat (Handschrift), Fließtext in Nook-Standard. Nachts warmes Braun mit
+  // hellem Moos — dafür onAccent (dunkler Knopftext). Grafik-Set und Material-
+  // Stil folgen in späteren Phasen; bis dahin Standard-Kalenderbilder.
+  // Nicht verwechseln: das frühere „Cozy“ heißt Standard (IDs light/dark).
+  { id: 'preset_cozy', name: 'Cozy', family: 'light',
+    coreColors: { bg: '#f3eadb', surface: '#fcf7ec', nav: '#ebdfc8', modal: '#fcf7ec', text: '#2e231b', border: '#a68d6a', accent: '#52694a', quicknote: '#f6ebc9', highlight: '#e7e3ca', wood: '#7b4f38', gold: '#cf9a4a', leaf: '#7d9068', font: DEFAULT_FONT_STACK, headingFont: "'Caveat', cursive", navScale: 1.3, headingScale: 1.25 },
+    cardOpacity: 92, fontSize: 102, bg: { source: 'none', size: 'cover', dim: 40 },
+    night: { family: 'dark',
+      coreColors: { bg: '#1a1310', surface: '#2c2119', nav: '#221913', modal: '#32261d', text: '#f6ead6', border: '#b08d62', accent: '#9db384', onAccent: '#1a1310', quicknote: '#33281a', highlight: '#2b2f22', wood: '#a8694a', gold: '#d9a553', leaf: '#8a9d74', font: DEFAULT_FONT_STACK, headingFont: "'Caveat', cursive", navScale: 1.3, headingScale: 1.25 },
+      cardOpacity: 90, fontSize: 102, bg: { source: 'none', size: 'cover', dim: 40 } },
+    calendar: { imageTheme: 'cozy' }, startHeader: { banner: 'none' }, branding: { theme: 'none' }, graphics: { mode: 'custom' } },
   // Cotton Candy: Rosa + Babyblau (Navigation). Überarbeitet, weil der
   // ursprüngliche Akzent #f3e2ee auf hellem Grund kaum sichtbar war
   // (Kontrast 1,1) — jetzt Beerenrosa mit 4,8 gegenüber Text darauf.
@@ -719,6 +735,10 @@ function deriveThemeVars(core, cardOpacityPct, fontSizePct) {
   if (core.wood) materials['--material-wood'] = core.wood;
   if (core.gold) materials['--material-gold'] = core.gold;
   if (core.leaf) materials['--material-leaf'] = core.leaf;
+  // Optional: Textfarbe auf Akzent-Flächen (Knöpfe u.ä.). Ohne Angabe gilt
+  // --sage-fg aus main.css (helles Creme). Nötig, wenn der Akzent selbst hell
+  // ist (z.B. Cozy Nacht) — dann braucht der Knopf dunklen Text.
+  if (core.onAccent) materials['--sage-fg'] = core.onAccent;
   return {
     ...materials,
     '--bg':            core.bg,
@@ -1513,7 +1533,7 @@ function sanitizeImportedTheme(file, notes) {
     ['bg', 'surface', 'nav', 'modal', 'text', 'border', 'accent'].forEach(k => {
       out[k] = isHex(raw[k]) ? raw[k].toLowerCase() : DEFAULT_BUILDER_CORE[k];
     });
-    ['quicknote', 'highlight'].forEach(k => { if (isHex(raw[k])) out[k] = raw[k].toLowerCase(); });
+    ['quicknote', 'highlight', 'wood', 'gold', 'leaf', 'onAccent'].forEach(k => { if (isHex(raw[k])) out[k] = raw[k].toLowerCase(); });
     out.font = knownFonts.has(raw.font) ? raw.font : DEFAULT_FONT_STACK;
     if (raw.font && raw.font !== out.font) notes.add('Eine unbekannte Schrift wurde durch die Nook-Standardschrift ersetzt.');
     if (raw.headingFont) {
