@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.28';
+window.NOOK_VERSION = '2026.11.29';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.29',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Die Bilder wurden neu gemacht. Der Kalender zeigt jetzt dieselbe breite Fensterszene (Haus, Baum, Katze auf der Fensterbank) in allen vier Jahreszeiten, passend zugeschnitten statt stark beschnitten.',
+      'Cozy: „Heute“ hat ein eigenes Banner mit einer ruhigen Teeecke, bei Tag und Nacht – links Platz für die Begrüßung, kein Papier-Etikett mehr.',
+    ],
+  },
   {
     version: '2026.11.28',
     date: '2026-11-23',
