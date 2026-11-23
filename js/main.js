@@ -214,6 +214,12 @@ let readableFont     = DB.get('readableFont', false);
 function saveReadableFont(){ DB.set('readableFont', readableFont); }
 let sidebarCollapsed = DB.get('sidebarCollapsed', false);    // nur dieses Gerät (sync.js)
 function saveSidebarCollapsed(){ DB.set('sidebarCollapsed', sidebarCollapsed); }
+// Theme-Effekte: Texturen (Papier, Leinen, Holz) und Atmosphäre (Lampenlicht,
+// Lichtpunkte) von Themes mit Material, z. B. Cozy (css/theme-cozy.css).
+// Standard: an. Aus = Attribut data-fx-textures/-atmosphere="off" auf <html>.
+let themeFx = DB.get('themeFx', { textures: true, atmosphere: true });
+if (!themeFx || typeof themeFx !== 'object') themeFx = { textures: true, atmosphere: true };
+function saveThemeFx(){ DB.set('themeFx', themeFx); }
 function applyUiPrefs() {
   const root = document.documentElement;
   const pct = Math.min(Math.max(Number(uiFontScale) || 100, UI_FONT_SCALE_MIN), UI_FONT_SCALE_MAX);
@@ -221,6 +227,10 @@ function applyUiPrefs() {
   root.toggleAttribute('data-reduce-motion', !!reduceMotion);
   root.toggleAttribute('data-readable-font', !!readableFont);
   root.toggleAttribute('data-sidebar-collapsed', !!sidebarCollapsed);
+  ['textures', 'atmosphere'].forEach(k => {
+    if (themeFx[k] === false) root.setAttribute('data-fx-' + k, 'off');
+    else root.removeAttribute('data-fx-' + k);
+  });
 }
 applyUiPrefs();
 

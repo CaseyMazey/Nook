@@ -103,6 +103,13 @@ Das Standard-Theme ist bewusst flach. **Neue Themes sollen nicht bloß Farben ta
 
 Technische Regeln: Körnung, Naht und Glanz auf `::before`/`::after` mit `pointer-events: none`, **nie** `transform`/`filter` auf der Karte selbst (bindet `position: fixed`-Kinder an die Karte). Farben nur aus Tokens (`--material-wood/-gold/-leaf`, `--shadow-tint`). Nie Textur hinter Fließtext, die den Kontrast senkt. Pro Bildschirm wenige Materialien, nicht auf jedem Element eins. Referenzdesign mit Quelltext für Stufe 1: SecondBrain, `Nook - Cozy-Stilbuch`, Abschnitt 5a.
 
+### Atmosphäre (optional, Stufe 3)
+Lampenlicht, Lichtpunkte oder andere Dauer-Effekte sind erlaubt, müssen aber leise und abschaltbar sein. Vorbild: `css/theme-cozy.css`, Abschnitt „Atmosphäre“.
+- **Schalter:** Einstellungen › Darstellung › Lesbarkeit hat „Texturen“ und „Atmosphäre“ (`themeFx` in `js/main.js`, Attribute `data-fx-textures` / `data-fx-atmosphere` = `off` auf `<html>`). Neue Themes hängen ihre Effekte an diese Attribute, statt eigene Schalter zu bauen. Texturen laufen über CSS-Variablen, die ein Block am Anfang des Stil-CSS bei `off` und bei `prefers-contrast: more` auf `none` setzt.
+- **Bewegung:** nur `opacity`/`transform` (Compositor), langsam (Atmen 9 s, Aufsteigen 160 s), Schleife ohne Sprung. „Animationen reduzieren“ (`data-reduce-motion`, `main.css`) stoppt sie automatisch, zusätzlich `@media (prefers-reduced-motion: reduce)` (keine Animation) und `prefers-contrast: more` (Schicht aus).
+- **Schichten:** feststehende Pseudo-Elemente von `body` mit `pointer-events: none`. Hinter den Inhalt (`z-index: -1`) nur, was in den Zwischenräumen reicht (Lichtpunkte); Licht, das auch auf Karten wirken soll, mit `z-index: 0` darüber (unter Navigation und Dialogen) und mit `mix-blend-mode` (Tag normal, Nacht `soft-light`), damit nur Wärme und Helligkeit wechseln, nie die Lesbarkeit.
+- **Kein Ton.** Keine blinkenden oder schnellen Effekte.
+
 ## 6. Schrift
 
 - Nur **frei lizenzierte** Schriften (OFL o. ä.), Lizenz in `assets/fonts/README.md` vermerken. Keine „nur privat“ oder „All Rights Reserved“ Schriften.

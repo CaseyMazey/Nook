@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.29';
+window.NOOK_VERSION = '2026.11.30';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.30',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Ein weicher Lampenschein oben rechts, der ganz langsam „atmet“, und wenige Lichtpunkte, die wie Staub im Lampenlicht aufsteigen – ruhig und nur im Hintergrund.',
+      'Neu unter Einstellungen › Darstellung › Lesbarkeit: „Texturen“ und „Atmosphäre“ lassen sich einzeln ausschalten. „Animationen reduzieren“, die Systemeinstellung „Weniger Bewegung“ und „Erhöhter Kontrast“ werden beachtet.',
+    ],
+  },
   {
     version: '2026.11.29',
     date: '2026-11-23',

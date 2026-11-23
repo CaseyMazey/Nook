@@ -242,6 +242,10 @@ function renderDisplaySettings() {
   }
   const motion = document.getElementById('setting-reduce-motion');
   if (motion) motion.checked = !!reduceMotion;
+  const fxTex = document.getElementById('setting-fx-textures');
+  if (fxTex) fxTex.checked = themeFx.textures !== false;
+  const fxAtm = document.getElementById('setting-fx-atmosphere');
+  if (fxAtm) fxAtm.checked = themeFx.atmosphere !== false;
   const readable = document.getElementById('setting-readable-font');
   if (readable) readable.checked = !!readableFont;
   const collapsed = document.getElementById('setting-sidebar-collapsed');
@@ -264,6 +268,13 @@ document.getElementById('setting-reduce-motion')?.addEventListener('change', e =
   reduceMotion = e.target.checked;
   saveReduceMotion();
   applyUiPrefs();
+});
+['textures', 'atmosphere'].forEach(k => {
+  document.getElementById('setting-fx-' + k)?.addEventListener('change', e => {
+    themeFx = Object.assign({}, themeFx, { [k]: e.target.checked });
+    saveThemeFx();
+    applyUiPrefs();
+  });
 });
 document.getElementById('setting-readable-font')?.addEventListener('change', e => {
   readableFont = e.target.checked;
@@ -701,7 +712,7 @@ const NOOK_DATA_GROUPS = [
   { id: 'tools',      label: 'Tools',        resettable: true, prefixes: ['tools', 'noten'] },
   { id: 'look',       label: 'Darstellung & Einstellungen', resettable: false,
     keys: ['theme', 'themeFamily', 'darkMode', 'customThemes', 'themeBackgrounds', 'dayNightToggle',
-           'themeAutoMode', 'uiFontScale', 'reduceMotion', 'readableFont', 'sidebarCollapsed', 'hiddenTabs', 'tabOrder',
+           'themeAutoMode', 'uiFontScale', 'reduceMotion', 'themeFx', 'readableFont', 'sidebarCollapsed', 'hiddenTabs', 'tabOrder',
            'tabVisibilityOpen', 'settingsCollapsedGroups', 'bottomNavTabs', 'startView', 'hubUserColors', 'colorAutoAdjust', 'userName',
            'weatherSettings', 'backupLastExport', 'backupReminderDays', 'backupReminderSince',
            'backupReminderSnoozeUntil'] },
