@@ -1105,8 +1105,25 @@ function setGraphicsModeUI(mode) {
   tbEl('graphics-detail').classList.toggle('hidden', mode !== 'custom');
 }
 
+// Felder eines Themes, die der Editor nicht als Formularfeld kennt (Material-
+// farben, Knopftext auf Akzent, Schriftskalierung). Beim Öffnen merkt sich
+// fillThemeBuilderVariant() sie je Version und readThemeBuilderCore() schreibt
+// sie wieder mit — sonst verlöre eine im Editor gespeicherte Kopie eines
+// Presets (Cozy, Beau, RPG …) diese Werte. onAccent entfällt, sobald der
+// Akzent geändert wird (der dunkle/helle Knopftext passte dann nicht mehr).
+const THEME_CORE_EXTRA_KEYS = ['wood', 'gold', 'leaf', 'onAccent', 'navScale', 'headingScale'];
+let _teCoreExtras = {};
+let _teCoreExtrasAccent = null;
+function pickThemeCoreExtras(core) {
+  const out = {};
+  THEME_CORE_EXTRA_KEYS.forEach(k => { if (core && core[k] !== undefined) out[k] = core[k]; });
+  return out;
+}
+
 function readThemeBuilderCore() {
-  return {
+  const extras = Object.assign({}, _teCoreExtras);
+  if (_teCoreExtrasAccent && tbEl('accent').value.toLowerCase() !== _teCoreExtrasAccent) delete extras.onAccent;
+  return Object.assign({
     bg:      tbEl('bg').value,
     surface: tbEl('surface').value,
     nav:     tbEl('nav').value,
@@ -1120,7 +1137,7 @@ function readThemeBuilderCore() {
     // (derivedNoteColors) und passen sich an, wenn sich Akzent/Karte ändern.
     quicknote: tbEl('quicknote').dataset.auto === '1' ? undefined : tbEl('quicknote').value,
     highlight: tbEl('highlight').dataset.auto === '1' ? undefined : tbEl('highlight').value,
-  };
+  }, extras);
 }
 
 // Notiz-/Hervorhebungsfeld: zeigt im Auto-Modus die abgeleitete Farbe und
@@ -1154,6 +1171,8 @@ function readThemeBuilderVariant() {
 // Durchlässigkeit, Hintergrund).
 function fillThemeBuilderVariant(t) {
   const core = getThemeCore(t);
+  _teCoreExtras = pickThemeCoreExtras(core);
+  _teCoreExtrasAccent = String(core.accent || '').toLowerCase();
   ['bg', 'surface', 'nav', 'modal', 'text', 'border', 'accent'].forEach(k => { tbEl(k).value = core[k]; });
   ['quicknote', 'highlight'].forEach(k => {
     const own = t.coreColors && t.coreColors[k];
@@ -1264,6 +1283,8 @@ function closeThemeBuilder() {
   tbEl('font-panel').classList.add('hidden');
   tbEl('heading-font-panel').classList.add('hidden');
   _teBuilderEditId = null;
+  _teCoreExtras = {};
+  _teCoreExtrasAccent = null;
   _teBuilderBgData = null;
   _teBuilderBgName = null;
   _teBuilderVariants = { day: null, night: null };

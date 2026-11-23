@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.30';
+window.NOOK_VERSION = '2026.11.31';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.31',
+    date: '2026-11-23',
+    items: [
+      'Theme-Editor: Eine Kopie eines fertigen Themes (z. B. Cozy, Beau, RPG) behält jetzt seine Materialfarben, den Knopftext der Nachtversion und die Schriftskalierung, statt sie beim Speichern zu verlieren.',
+      'Cozy ist fertig geprüft: alle Tabs in Tag und Nacht, Handy-Ansicht, Themewechsel und Theme-Lab.',
+    ],
+  },
   {
     version: '2026.11.30',
     date: '2026-11-23',
