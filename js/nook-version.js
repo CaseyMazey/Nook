@@ -11,9 +11,16 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.24';
+window.NOOK_VERSION = '2026.11.25';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.25',
+    date: '2026-11-23',
+    items: [
+      'Themes: Das bisherige „Cozy“ heißt jetzt „Standard“ (und „Cozy Dark“ „Standard Dunkel“). Aussehen und deine Auswahl bleiben unverändert – der Name wird frei für ein neues, echtes Cozy-Theme.',
+    ],
+  },
   {
     version: '2026.11.24',
     date: '2026-11-19',

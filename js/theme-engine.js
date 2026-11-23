@@ -31,9 +31,14 @@
 //    bewusst eine Kopie der literalen Werte statt getComputedStyle, weil
 //    ein gerade aktives eigenes Theme die ausgelesenen Werte verfälschen
 //    würde. Bei Änderungen an den Grundfarben in main.css hier mitziehen.
+// Namen: Das eingebaute Paar hieß früher „Cozy“ und heißt seit 2026.11.25
+// „Standard“ (Platz für ein neues, echtes Cozy-Theme). NUR die Anzeigenamen
+// wurden geändert — die IDs 'light'/'dark', 'preset_cozydark', das Grafik-
+// Set 'cozy' und die Stil-ID 'cozy' bleiben, weil sie in localStorage und
+// in Exporten stehen (siehe AI documentation/themes.md).
 const THEME_REGISTRY = [
-  { id: 'light', label: 'Cozy',         core: { bg: '#efebe3', surface: '#fdfaf5', nav: '#fdfaf5', modal: '#fdfaf5', text: '#24211c', border: '#786541', accent: '#6b7f58', quicknote: '#f9f5dc', highlight: '#ebe4d4' } },
-  { id: 'dark',  label: 'Cozy (Nacht)', core: { bg: '#181817', surface: '#20201e', nav: '#20201e', modal: '#20201e', text: '#e6e3df', border: '#cbc8c2', accent: '#728460', quicknote: '#272510', highlight: '#383733' } },
+  { id: 'light', label: 'Standard',         core: { bg: '#efebe3', surface: '#fdfaf5', nav: '#fdfaf5', modal: '#fdfaf5', text: '#24211c', border: '#786541', accent: '#6b7f58', quicknote: '#f9f5dc', highlight: '#ebe4d4' } },
+  { id: 'dark',  label: 'Standard (Nacht)', core: { bg: '#181817', surface: '#20201e', nav: '#20201e', modal: '#20201e', text: '#e6e3df', border: '#cbc8c2', accent: '#728460', quicknote: '#272510', highlight: '#383733' } },
 ];
 
 // Alle CSS-Variablen, die ein eigenes Theme inline auf <html> setzt — zum
@@ -259,7 +264,7 @@ const PRESET_THEMES = [
   // Letter ist nicht frei lizenziert, daher Nook-Standardschrift und 100 %
   // statt 125 %. Hintergrund = Cozy-Set-Bild (bei Kuro als eigenes Bild
   // hochgeladen, identisches Motiv).
-  { id: 'preset_cozydark', name: 'Cozy Dark', family: 'dark',
+  { id: 'preset_cozydark', name: 'Standard Dunkel', family: 'dark',
     coreColors: { bg: '#1d1a15', surface: '#30291f', nav: '#272219', modal: '#342c21', text: '#f0e5d2', border: '#a58a64', accent: '#78835c', font: DEFAULT_FONT_STACK },
     cardOpacity: 90, fontSize: 100, bg: { source: 'cozy', size: 'cover', dim: 30 },
     calendar: { imageTheme: 'cozy' }, startHeader: { banner: 'cozy' }, branding: { theme: 'cozy' }, graphics: { mode: 'theme', theme: 'cozy' } },
@@ -443,7 +448,7 @@ function getThemeCore(ct) { return Object.assign({}, DEFAULT_BUILDER_CORE, ct &&
 const NOOK_ICON = { src: 'assets/nook_icon.svg', type: 'image/svg+xml' };
 
 const GRAPHICS_THEMES = [
-  { id: 'cozy',      label: 'Cozy',      icon: NOOK_ICON },
+  { id: 'cozy',      label: 'Standard',  icon: NOOK_ICON },
   { id: 'scifi',     label: 'Sci-Fi',    icon: { src: 'assets/themes/scifi/icon.png',     type: 'image/png' } },
   { id: 'forest',    label: 'Forest',    icon: { src: 'assets/themes/forest/icon.png',    type: 'image/png' } },
   { id: 'royal',     label: 'Royal',     icon: { src: 'assets/themes/royal/icon.png',     type: 'image/png' } },
@@ -570,7 +575,7 @@ function applyStartHeaderTheme(id, override, imagesOverride) {
 // Eingebaute Themes und Themes ohne Angabe → 'cozy' (schlichtes Brett).
 // Ein Grafik-Set kann einen Stil mitbringen (GRAPHICS_THEMES.questboard).
 const QUESTBOARD_STYLES = [
-  { id: 'cozy', label: 'Cozy (schlicht)' },
+  { id: 'cozy', label: 'Standard (schlicht)' },
   { id: 'rpg',  label: 'Taverne (RPG)' },
 ];
 function applyQuestboardStyle(id, override) {
@@ -582,7 +587,7 @@ function applyQuestboardStyle(id, override) {
 // Pinnwand-Stil (css/pinboard-rpg.css, [data-pinboard-style]): 'cozy' =
 // farbige Karten wie bisher, 'rpg' = Pergament-Blätter, Kartenfarbe als Pin.
 const PINBOARD_STYLES = [
-  { id: 'cozy', label: 'Cozy (farbige Karten)' },
+  { id: 'cozy', label: 'Standard (farbige Karten)' },
   { id: 'rpg',  label: 'Pergament (RPG)' },
 ];
 function applyPinboardStyle(id, override) {
@@ -595,7 +600,7 @@ function applyPinboardStyle(id, override) {
 // farbige Buchrücken wie bisher, 'rpg' = Zauberbücher (Tomes) im Regal,
 // Kapitel als altes Buch, Seitenkarten als Zettel.
 const GUIDES_STYLES = [
-  { id: 'cozy', label: 'Cozy (Buchrücken)' },
+  { id: 'cozy', label: 'Standard (Buchrücken)' },
   { id: 'rpg',  label: 'Zauberbücher (RPG)' },
 ];
 function applyGuidesStyle(id, override) {
@@ -608,7 +613,7 @@ function applyGuidesStyle(id, override) {
 // wie bisher, 'rpg' = Monatsblatt als Pergament auf dem Holzbrett,
 // Seitenkarten als Zettel. Liegt mit im calendar-Objekt des Themes.
 const CALENDAR_STYLES = [
-  { id: 'cozy', label: 'Cozy (Standard)' },
+  { id: 'cozy', label: 'Standard' },
   { id: 'rpg',  label: 'Pergament (RPG)' },
 ];
 function applyCalendarStyle(id, override) {
@@ -621,7 +626,7 @@ function applyCalendarStyle(id, override) {
 // 'rpg' = Holzbrett hinter Haupt- und rechter Spalte, Blöcke und Kacheln
 // als angepinnte Pergament-Zettel.
 const TODAY_STYLES = [
-  { id: 'cozy', label: 'Cozy (Standard)' },
+  { id: 'cozy', label: 'Standard' },
   { id: 'rpg',  label: 'Pergament (RPG)' },
   { id: 'beau', label: 'Notizbuch (Beau)' },
 ];
@@ -635,7 +640,7 @@ function applyTodayStyle(id, override) {
 // Karteikarten, Budget, Spiele, Tools, Einstellungen. 'cozy' = wie bisher,
 // 'rpg' = Brett als Sammelfläche, Karten als angepinnte Pergament-Zettel.
 const PAGES_STYLES = [
-  { id: 'cozy', label: 'Cozy (Standard)' },
+  { id: 'cozy', label: 'Standard' },
   { id: 'rpg',  label: 'Pergament (RPG)' },
   { id: 'beau', label: 'Notizbuch (Beau)' },
 ];

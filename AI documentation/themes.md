@@ -18,7 +18,7 @@ Ein neues Preset ist **ein neuer Eintrag**, die Engine wird nicht umgebaut. Vorb
 ## 2. Unverrückbare Regeln
 
 1. **Keine festen Farben im UI-Code.** Jede Farbe ist ein Theme-Token aus `css/main.css`, am besten per `color-mix()` aus `--text`, `--surface-solid`, `--bg`, `--sage`, `--shadow-tint`, `--material-wood/-gold/-leaf` abgeleitet. Hex-Werte stehen nur in der Preset-Definition (`coreColors`) und in Illustrationen/Spielen. Ausnahmen siehe `CLAUDE.md`.
-2. **IDs sind für immer.** Die Theme-ID (`preset_<name>`), die Grafik-Set-ID und die Stil-IDs liegen in localStorage und in Exporten. **Nie umbenennen**, nur den Anzeigenamen ändern. Eine neue ID darf keine bestehende überdecken (`'cozy'` ist als Grafik-Set-ID und als Stil-ID für das Standard-Aussehen belegt).
+2. **IDs sind für immer.** (Beispiel: Das eingebaute „Cozy“ heißt seit 2026.11.25 „Standard“, behält aber die IDs `light`/`dark`, `preset_cozydark`, Grafik-Set `cozy` und Stil-ID `cozy`. Nur Anzeigenamen wurden geändert.) Die Theme-ID (`preset_<name>`), die Grafik-Set-ID und die Stil-IDs liegen in localStorage und in Exporten. **Nie umbenennen**, nur den Anzeigenamen ändern. Eine neue ID darf keine bestehende überdecken (`'cozy'` ist als Grafik-Set-ID und als Stil-ID für das Standard-Aussehen belegt).
 3. **Alles geht über `setTheme()`.** Theme nie auf anderem Weg umschalten (`data-theme`, `data-theme-family`).
 4. **Presets sind unveränderlich.** Nutzer bearbeiten eine Kopie. Das Preset selbst bleibt im Code.
 5. **Es läuft unter `file://`.** Keine Online-Schriften, kein `fetch()`. Schriften lokal bündeln und eintragen (siehe Abschnitt 6).
