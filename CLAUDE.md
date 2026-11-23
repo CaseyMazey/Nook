@@ -45,6 +45,8 @@ Custom themes can carry per-element designs in `ct.skins` (image as 9-slice fram
 
 The editor ("Theme live bearbeiten", ✦ on own themes or in the theme editor) opens `index.html?themeLab=1&theme=<id>` in a full-screen iframe. There, `js/theme-lab-boot.js` (first script) replaces `window.localStorage` with an in-memory store before anything else runs, fills it with `js/theme-lab-sample.js` plus the theme keys, and sets `window.NOOK_THEME_LAB` (sync, service worker and backup reminders stay off). If the replacement does not take, `NOOK_THEME_LAB_FAILED` is set and the editor only shows a notice. `js/theme-lab-panel.js` + `js/theme-lab.js` (last scripts) draw pencils and the panel; saving goes via `postMessage` to the main window, which checks and stores. When a tab gets new data keys that its stylable elements need to be visible, add sample values to `js/theme-lab-sample.js`. Never read or write real data from inside the lab.
 
+**Creating or changing a theme (preset, graphics set, style CSS): read `AI documentation/themes.md` first** — it holds the rules (IDs are permanent, no hardcoded colors, calendar hero = one scene in four seasons, checklist before release).
+
 ### Games: self-registering plugin architecture
 
 `js/games.js` is a pure launcher/container — it has zero knowledge of any individual game. It only knows the IDs in `games/games-list.js` (`window.GAMES_LIST`), and renders whatever registers itself via `window.registerGame(config)` into `window.GameHub.registry`.
