@@ -11,9 +11,40 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.31';
+window.NOOK_VERSION = '2026.11.35';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.35',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Die Budget-Doodles sitzen jetzt an den richtigen Stellen. Das Sternchen steht direkt hinter dem Betrag der Ausgaben-Karte, der Blumentopf rechts neben den Häkchen („Muss gedeckt“ usw.), zwischen dem Betrag „Am Monatsende“ und der Linie darunter.',
+    ],
+  },
+  {
+    version: '2026.11.34',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Die drei Budget-Doodles nehmen keinen Platz mehr weg, sie füllen nur schon vorhandenen leeren Platz: das Sternchen sitzt im farbigen Kopf der Ausgaben-Karte neben dem Betrag, Blümchen (Einnahmen) und Blumentopf (Verfügbar) erscheinen unten rechts nur, wenn dort wirklich Luft ist, und nie über Zeilen.',
+    ],
+  },
+  {
+    version: '2026.11.33',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Die Doodles sind aufgeräumt. Weg sind die Zeichnungen neben den Titeln und hinter den Karten (sie störten das Lesen). Geblieben sind drei schlichte Linien-Doodles an festen, freien Stellen im Budget: ein Blümchen bei den Einnahmen, ein Sternchen neben „Ausgaben“ und ein fröhlicher Blumentopf bei „Verfügbar“.',
+    ],
+  },
+  {
+    version: '2026.11.32',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Mehr Leben! Kleine Doodle-Zeichnungen (Pflanzen, Lavendel, Teetasse, Katze, Funkeln) wie ins Journal gekritzelt: neben den Seitentiteln, in den Budget-Karten und auf einzelnen Karten. Nachts mit hellen Linien.',
+      'Cozy: Die Karten haben oben links einen kleinen farbigen Reiter, reihum in Moos, Honig, Terrakotta und Salbei.',
+      'Cozy: Das Icon hat jetzt einen transparenten Hintergrund.',
+      'Die Einstellung „Texturen“ blendet auch die Doodles aus.',
+    ],
+  },
   {
     version: '2026.11.31',
     date: '2026-11-23',

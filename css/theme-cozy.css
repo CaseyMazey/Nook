@@ -78,6 +78,31 @@
   }
 }
 
+/* ── Doodles: drei kleine Zeichnungen im Budget (Phase 8) ────────
+   Schlichte Fineliner-Strichzeichnungen, NUR Linie auf transparentem Grund
+   (assets/themes/fensternische/doodles/, erzeugt mit gen-image.py und
+   umgewandelt mit scripts/line-doodles.py; Nacht = helle Linie). Sie
+   hängen an den Tokens --d-<name>; bei „Texturen“ aus und bei „Erhöhter
+   Kontrast“ sind sie leer, jede Verwendung hat var(…, none). Bewusst nur
+   an diesen festen, freien Stellen, nicht überall: Doodles auf Karten,
+   neben Titeln und hinter Text haben das Lesen gestört. */
+:root:is([data-today-style="stube"], [data-pages-style="stube"]):not([data-fx-textures="off"]) {
+  --d-flower:    url('../assets/themes/fensternische/doodles/flower.png');
+  --d-star:      url('../assets/themes/fensternische/doodles/star.png');
+  --d-flowerpot: url('../assets/themes/fensternische/doodles/flowerpot.png');
+}
+:root:is([data-today-style="stube"], [data-pages-style="stube"]):not([data-fx-textures="off"])[data-theme-family="dark"] {
+  --d-flower:    url('../assets/themes/fensternische/doodles/flower-night.png');
+  --d-star:      url('../assets/themes/fensternische/doodles/star-night.png');
+  --d-flowerpot: url('../assets/themes/fensternische/doodles/flowerpot-night.png');
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root:is([data-today-style="stube"], [data-pages-style="stube"]):not([data-fx-textures="off"]),
+  :root:is([data-today-style="stube"], [data-pages-style="stube"]):not([data-fx-textures="off"])[data-theme-family="dark"] {
+    --d-flower: none; --d-star: none; --d-flowerpot: none;
+  }
+}
+
 /* ── Seitengrund: Leinen ─────────────────────────────────────── */
 :root[data-pages-style="stube"] body {
   background:
@@ -107,20 +132,33 @@
 /* ── Karten: Papier mit Stoffnaht ────────────────────────────── */
 /* Körnung als oberste Hintergrundebene, Naht als Outline nach innen
    (folgt dem Eckenradius, liegt in der Kartenpolsterung). */
+/* Körnung als Hintergrundebene, die Kartenfarbe bleibt background-color. */
 :is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel {
-  background:
-    var(--stube-grain),
-    var(--surface);
-  background-size: 180px 180px, auto;
+  background-color: var(--surface);
+  background-image: var(--stube-grain);
+  background-size: 180px 180px;
+  background-position: 0 0;
+  background-repeat: repeat;
   border-radius: 20px;
   box-shadow: var(--stube-shadow);
   outline: 1.5px dashed var(--stube-seam);
   outline-offset: -7px;
 }
-/* Kartenkopf: weiche Handschrift statt kleiner Versalien */
+/* Kartenkopf: weiche Handschrift statt kleiner Versalien; oben links ein
+   kleiner farbiger Reiter wie ein Stück Washi-Tape, reihum in vier Farben
+   (Moos, Honig, Terrakotta, Salbei) — das bringt Farbe, ohne die Fläche
+   bunt zu machen. */
 :is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel-header {
   border-bottom: 1px dashed color-mix(in srgb, var(--border-strong) 70%, transparent);
+  background-image: linear-gradient(var(--stube-tab, var(--sage)), var(--stube-tab, var(--sage)));
+  background-size: 56px 5px;
+  background-position: 28px 0;
+  background-repeat: no-repeat;
 }
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel:nth-child(4n+1) { --stube-tab: color-mix(in srgb, var(--sage) 80%, transparent); }
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel:nth-child(4n+2) { --stube-tab: color-mix(in srgb, var(--material-gold) 85%, transparent); }
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel:nth-child(4n+3) { --stube-tab: color-mix(in srgb, var(--material-wood) 75%, var(--material-gold)); }
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel:nth-child(4n+4) { --stube-tab: color-mix(in srgb, var(--material-leaf) 85%, transparent); }
 :is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel-label {
   font-family: var(--font-heading);
   font-size: calc(17px * var(--core-font-scale) * var(--heading-font-scale));
@@ -155,6 +193,46 @@
 :root[data-pages-style="stube"] :is(.sp-goal-fill, .budget-goal-fill, .daily-progress-fill, .b-garden-progress-fill, .detail-tile-bar-fill) {
   background-image: var(--stube-stitch);
 }
+
+/* ── Budget: drei Doodles in schon vorhandenem leerem Platz ──────
+   Einnahmen: ein Blümchen unten rechts. Verfügbar: ein fröhlicher
+   Blumentopf rechts neben den Häkchen („Muss/Brauche/Möchte gedeckt“),
+   also zwischen dem Betrag „Am Monatsende“ und der Linie vor dem Hinweis.
+   Ausgaben: ein Sternchen direkt hinter dem Betrag im farbigen Kartenkopf.
+   Sie nehmen KEINEN Platz weg: Karten werden nicht höher. js/budget.js
+   (markMainCardRoom) setzt data-room="yes" nur, wenn unten wirklich Luft ist
+   (Einnahmen) bzw. die Karte breit genug ist (Verfügbar); sonst erscheint das
+   Doodle nicht und liegt nie über Zeilen. Reine Hintergrundebene, die
+   Kartenfarben bleiben. */
+:root[data-pages-style="stube"] .b-main-card--income .b-main-card-detail[data-room="yes"] {
+  background-image: var(--d-flower, none);
+  background-repeat: no-repeat;
+  background-position: right 14px bottom 10px;
+  background-size: auto 72px;
+}
+/* Topf: an die Häkchen-Liste gebunden (3 Zeilen hoch, rechts leer); die Höhe
+   ist auf die Liste begrenzt, damit er nie in die Zeile darüber oder den
+   Hinweis darunter ragt. */
+:root[data-pages-style="stube"] .b-main-card--free .b-main-card-detail[data-room="yes"] .b-checklist {
+  background-image: var(--d-flowerpot, none);
+  background-repeat: no-repeat;
+  background-position: right 4px bottom 2px;
+  background-size: auto min(76px, 100%);
+}
+/* Stern: inline hinter dem Betrag; negative Außenabstände, damit der Kopf
+   nicht höher wird, und etwas angehoben auf Höhe von Überschrift/Betrag. */
+:root[data-pages-style="stube"] .b-main-card--expense .b-mcs-value::after {
+  content: '';
+  display: inline-block;
+  width: 36px; height: 30px;
+  margin: -14px 0 -14px 34px;
+  vertical-align: middle;
+  position: relative;
+  top: -6px;
+  background: var(--d-star, none) center / contain no-repeat;
+  pointer-events: none;
+}
+:root[data-fx-textures="off"] .b-main-card--expense .b-mcs-value::after { display: none; }
 
 /* ── Heute: Schnellnotiz mit Washi-Tape ──────────────────────── */
 [data-today-style="stube"] #panel-quicknote {

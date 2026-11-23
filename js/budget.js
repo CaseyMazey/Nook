@@ -969,12 +969,52 @@ function setMainCardsOpen(open) {
   });
   arrows.forEach(a => { a.textContent = open ? '▲' : '▼'; });
   DB.set(MAIN_CARDS_OPEN_KEY, open);
+  if (typeof markMainCardRoom === 'function') markMainCardRoom();
+}
+
+// Freier Platz in den Detailbereichen der Einnahmen- und Verfügbar-Karte:
+// setzt data-room="yes"/"no" (nur bei geöffneten Karten). Themes können damit
+// dekorative Zeichnungen NUR in schon vorhandenen leeren Platz setzen, ohne
+// Karten zu vergrößern (Cozy: css/theme-cozy.css, Doodles). Einnahmen: unten
+// muss mindestens 80 px frei sein, Verfügbar: die Karte muss breit genug sein
+// (rechts neben den kurzen Zeilen ist dort meist leer).
+function markMainCardRoom() {
+  ['income', 'free'].forEach(k => {
+    const d = document.getElementById('bmc-' + k + '-detail');
+    if (!d) return;
+    if (getComputedStyle(d).display === 'none') { delete d.dataset.room; return; }
+    let room;
+    if (k === 'income') {
+      const cs = getComputedStyle(d);
+      let used = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      [...d.children].forEach(c => { used += c.offsetHeight; });
+      room = d.clientHeight - used >= 80;
+    } else {
+      room = d.clientWidth >= 320;
+    }
+    d.dataset.room = room ? 'yes' : 'no';
+  });
 }
 
 function initSummaryCardToggles() {
   // Apply saved state (default: closed)
   const isOpen = DB.get(MAIN_CARDS_OPEN_KEY, false);
   setMainCardsOpen(isOpen);
+
+  // Platz neu messen, wenn sich Inhalt oder Größe der Karten ändert
+  if (typeof ResizeObserver !== 'undefined' && !window._bmcRoomObserver) {
+    let queued = false;
+    window._bmcRoomObserver = new ResizeObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; markMainCardRoom(); });
+    });
+    ['budget-main-cards', 'b-income-list', 'b-income-total', 'b-free-content', 'b-status-inner',
+     'bmc-income-detail', 'bmc-free-detail'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) window._bmcRoomObserver.observe(el);
+    });
+  }
 
   document.querySelectorAll('.b-main-card-summary').forEach(btn => {
     if (btn._summaryBound) return;
