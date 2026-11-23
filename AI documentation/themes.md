@@ -87,6 +87,19 @@ Nur bei eigenem Look nötig. Vorbild: `css/theme-beau.css`.
 - **Zwei Ebenen:** Umgebung (Hintergrund, Navigation, Material) gibt Atmosphäre, die Karten bleiben ruhig und lesbar. Nichts darf Bedienelemente verdecken.
 - Mobile Ansicht prüfen.
 
+## 5a. Material statt Flachheit
+
+Das Standard-Theme ist bewusst flach. **Neue Themes sollen nicht bloß Farben tauschen**, sondern dort, wo es zur Idee passt, verschiedene Materialien zeigen (Papier, Stoff, Holz, Leder, Messing, Licht). Dosierung pro Theme festlegen:
+
+| Stufe | Beispiel | Material |
+|---|---|---|
+| 0 | Standard | flach |
+| 1 | Cozy (geplant) | Andeutung: feine Körnung, dünne Kanten, kleine Details |
+| 2 | Beau | Notizbuch, Holznavigation, Messing |
+| 3 | RPG | Holzbrett als Fläche, Pergament, Pins, Bilder je Widget |
+
+Technische Regeln: Körnung, Naht und Glanz auf `::before`/`::after` mit `pointer-events: none`, **nie** `transform`/`filter` auf der Karte selbst (bindet `position: fixed`-Kinder an die Karte). Farben nur aus Tokens (`--material-wood/-gold/-leaf`, `--shadow-tint`). Nie Textur hinter Fließtext, die den Kontrast senkt. Pro Bildschirm wenige Materialien, nicht auf jedem Element eins. Referenzdesign mit Quelltext für Stufe 1: SecondBrain, `Nook - Cozy-Stilbuch`, Abschnitt 5a.
+
 ## 6. Schrift
 
 - Nur **frei lizenzierte** Schriften (OFL o. ä.), Lizenz in `assets/fonts/README.md` vermerken. Keine „nur privat“ oder „All Rights Reserved“ Schriften.
@@ -110,13 +123,14 @@ Siehe Recherche in SecondBrain (`Nook - Cozy-Recherche`). Kurz: gedämpfte Warmt
 
 - [ ] Eindeutige IDs für Preset, Grafik-Set und Stile; nichts Bestehendes überdeckt
 - [ ] Alle Farben als Token/`color-mix()`, keine Literale außerhalb von Preset und Illustration
-- [ ] Kontrast gemessen (Tag **und** Nacht), Text mind. 4,5 : 1
+- [ ] Kontrast gemessen (Tag **und** Nacht), Text mind. 4,5 : 1 (`python scripts/theme-contrast.py scripts/theme-contrast.example.json`, Beispiel-Eingabe liegt daneben)
+- [ ] Materialstufe festgelegt (Abschnitt 5a), nicht bloß flach; Effekte nur auf Pseudo-Elementen, Kontrast nach der Textur nochmals geprüft
 - [ ] Kalender: vier Jahreszeiten = **dieselbe Szene**, Anker an gleicher Stelle, Breitformat
 - [ ] Banner Tag/Nacht, Hintergrund, Icon vorhanden und klein (WebP)
 - [ ] Schrift lokal, Lizenz eingetragen
 - [ ] Alle Tabs in Tag und Nacht angesehen, auch schmale Mobilansicht
 - [ ] Theme wechseln, exportieren, importieren, Theme-Lab öffnen
-- [ ] `node --test tests/` und `cd desktop && npm test` laufen
+- [ ] `node --test` (im Repo-Root, ohne Pfad; `node --test tests/` scheitert unter Node 24) und `cd desktop && npm test` laufen
 - [ ] `NOOK_VERSION` erhöht, Changelog-Eintrag geschrieben
 - [ ] Deploy über `scripts/deploy.ps1` (nicht `wrangler pages deploy .`)
 - [ ] Dokumentation (diese Datei, ggf. Tab-Doku) und SecondBrain-Notiz aktualisiert

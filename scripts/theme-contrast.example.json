@@ -1,0 +1,10 @@
+{
+  "Cozy Tag v3": { "op": 92, "core": {
+    "bg": "#f3eadb", "surface": "#fcf7ec", "nav": "#ebdfc8", "modal": "#fcf7ec",
+    "text": "#2e231b", "border": "#a68d6a", "accent": "#52694a",
+    "quicknote": "#f6ebc9", "highlight": "#e7e3ca" } },
+  "Cozy Nacht v3": { "op": 90, "fg": "#1a1310", "core": {
+    "bg": "#1a1310", "surface": "#2c2119", "nav": "#221913", "modal": "#32261d",
+    "text": "#f6ead6", "border": "#b08d62", "accent": "#9db384",
+    "quicknote": "#33281a", "highlight": "#2b2f22" } }
+}
