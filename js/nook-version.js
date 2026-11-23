@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.26';
+window.NOOK_VERSION = '2026.11.27';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.11.27',
+    date: '2026-11-23',
+    items: [
+      'Cozy: Das Theme wirkt jetzt nicht mehr flach, sondern dezent wie echtes Material – Leinen im Hintergrund, Papier mit gestrichelter Stoffnaht auf den Karten, eine dünne Holzkante an der Navigation, weiche Knöpfe, ein Streifen Washi-Tape an der Schnellnotiz und ein warmer Lampenschein auf „Heute“.',
+      'Bei aktiviertem „Erhöhter Kontrast“ im Betriebssystem bleibt Cozy ohne Textur.',
+    ],
+  },
   {
     version: '2026.11.26',
     date: '2026-11-23',

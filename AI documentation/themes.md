@@ -80,7 +80,7 @@ Das heißt für jedes neue Set:
 
 ## 5. Stil-CSS (`css/theme-<id>.css`)
 
-Nur bei eigenem Look nötig. Vorbild: `css/theme-beau.css`.
+Nur bei eigenem Look nötig. Vorbilder: `css/theme-beau.css` (Notizbuch, Stufe 2) und `css/theme-cozy.css` (Stil-ID `stube`, Material Stufe 1: Leinen, Papier-Körnung mit Stoffnaht als `outline`, Holzkante, Leder-Knöpfe, Washi-Tape, Lampenschein; kommt ohne Pseudo-Elemente auf `.panel` und ohne Bilddateien aus, Textur entfällt bei `prefers-contrast: more`).
 - Haken sind die Attribute `data-today-style` und `data-pages-style` (setzt die Engine aus `today.style` / `pages.style` im Preset und aus `todayStyle`/`pagesStyle` im Grafik-Set).
 - **Neue Stil-ID** in den Stil-Listen von `theme-engine.js` eintragen (Today- und Pages-Stile, dort stehen `cozy`, `rpg`, `beau`). `'cozy'` bedeutet dort das **Standard**-Aussehen und ist belegt.
 - `<link>` in `index.html` an die richtige Stelle (nach `main.css`, bei den anderen Theme-Dateien).

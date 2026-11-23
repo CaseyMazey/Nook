@@ -283,7 +283,8 @@ const PRESET_THEMES = [
     night: { family: 'dark',
       coreColors: { bg: '#1a1310', surface: '#2c2119', nav: '#221913', modal: '#32261d', text: '#f6ead6', border: '#b08d62', accent: '#9db384', onAccent: '#1a1310', quicknote: '#33281a', highlight: '#2b2f22', wood: '#a8694a', gold: '#d9a553', leaf: '#8a9d74', font: DEFAULT_FONT_STACK, headingFont: "'Caveat', cursive", navScale: 1.3, headingScale: 1.25 },
       cardOpacity: 90, fontSize: 102, bg: { source: 'none', size: 'cover', dim: 40 } },
-    calendar: { imageTheme: 'cozy' }, startHeader: { banner: 'none' }, branding: { theme: 'none' }, graphics: { mode: 'custom' } },
+    calendar: { imageTheme: 'cozy' }, startHeader: { banner: 'none' }, branding: { theme: 'none' }, graphics: { mode: 'custom' },
+    today: { style: 'stube' }, pages: { style: 'stube' } },
   // Cotton Candy: Rosa + Babyblau (Navigation). Überarbeitet, weil der
   // ursprüngliche Akzent #f3e2ee auf hellem Grund kaum sichtbar war
   // (Kontrast 1,1) — jetzt Beerenrosa mit 4,8 gegenüber Text darauf.
@@ -645,6 +646,7 @@ const TODAY_STYLES = [
   { id: 'cozy', label: 'Standard' },
   { id: 'rpg',  label: 'Pergament (RPG)' },
   { id: 'beau', label: 'Notizbuch (Beau)' },
+  { id: 'stube', label: 'Stube (Cozy)' },
 ];
 function applyTodayStyle(id, override) {
   const ct = getCustomTheme(id);
@@ -659,6 +661,7 @@ const PAGES_STYLES = [
   { id: 'cozy', label: 'Standard' },
   { id: 'rpg',  label: 'Pergament (RPG)' },
   { id: 'beau', label: 'Notizbuch (Beau)' },
+  { id: 'stube', label: 'Stube (Cozy)' },
 ];
 function applyPagesStyle(id, override) {
   const ct = getCustomTheme(id);

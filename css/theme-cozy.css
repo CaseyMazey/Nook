@@ -1,0 +1,172 @@
+/* =============================================================
+   MATERIAL-STIL „stube“ — Cozy (Stufe 1: nicht flach, aber leise)
+   Stilbuch: SecondBrain „Nook - Cozy-Stilbuch“, Abschnitt 5a;
+   Regeln: AI documentation/themes.md, Abschnitt 5a.
+   Zwei Ebenen wie bei Beau: Umgebung (Leinen-Grund, Holzkante an der
+   Navigation) gibt Atmosphäre, die Karten bleiben ruhig und gut lesbar.
+   Material nur als Andeutung:
+   - Seitengrund: Leinen (feine Kreuzschraffur)
+   - Karten: Papier (feine Körnung) mit gestrichelter Stoffnaht
+   - Navigation: dünne Maserung + Holzkante
+   - Haupt-Knöpfe: weiches Leder (leichte Prägung)
+   - Fortschrittsbalken: Stickerei (gestrichelte Füllung)
+   - Schnellnotiz: Washi-Tape
+   - Heute: Lampenschein von oben
+   - [data-pages-style="stube"]  Navigation, Seitengrund, Karten, Knöpfe
+   - [data-today-style="stube"]  Heute-Seite (Karten, Notiz, Lampenschein)
+   Beide setzt js/theme-engine.js (Preset „Cozy“: today/pages.style).
+   Farben nur aus Theme-Tokens (--material-wood/-gold/-leaf, --shadow-tint,
+   --surface …). Die Körnung ist eine neutrale Graustruktur ohne Farbwert
+   (Textur-Illustration), alles Farbige kommt aus den Tokens.
+   Effekte liegen auf Hintergrund-Ebenen und outline, NICHT auf transform/
+   filter/Pseudo-Elementen der Karte: das würde position:fixed-Kinder
+   (z. B. Uhrzeit-Auswahl) an die Karte binden bzw. Inhalte überdecken.
+   Bei prefers-contrast: more und prefers-reduced-transparency entfällt
+   die Textur (Reizarm).
+============================================================= */
+
+:root:is([data-today-style="stube"], [data-pages-style="stube"]) {
+  /* Neutrale Körnung (Rauschen), Alpha steckt im Bild: dunkel für helle
+     Flächen, hell für dunkle. Keine Farbe, nur Struktur. */
+  --stube-grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .1 -.02'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --stube-grain-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .08 -.015'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --stube-grain: var(--stube-grain-dark);
+  --stube-seam:  color-mix(in srgb, var(--material-wood) 32%, transparent);
+  --stube-edge:  color-mix(in srgb, var(--material-wood) 58%, var(--surface-solid));
+  --stube-rim:   color-mix(in srgb, var(--sheen) 38%, transparent);
+  --stube-shadow:
+    0 1px 0 var(--stube-rim) inset,
+    0 2px 4px color-mix(in srgb, var(--shadow-tint) 9%, transparent),
+    0 10px 24px color-mix(in srgb, var(--shadow-tint) 11%, transparent);
+  --stube-tape: color-mix(in srgb, var(--material-leaf) 52%, transparent);
+}
+:root:is([data-today-style="stube"], [data-pages-style="stube"])[data-theme-family="dark"] {
+  --stube-grain: var(--stube-grain-light);
+  --stube-seam:  color-mix(in srgb, var(--material-gold) 24%, transparent);
+  --stube-edge:  color-mix(in srgb, var(--material-wood) 70%, var(--surface-solid));
+  --stube-rim:   color-mix(in srgb, var(--material-gold) 14%, transparent);
+  --stube-shadow:
+    0 1px 0 var(--stube-rim) inset,
+    0 8px 22px color-mix(in srgb, var(--shadow-tint) 50%, transparent);
+}
+
+/* ── Seitengrund: Leinen ─────────────────────────────────────── */
+:root[data-pages-style="stube"] body {
+  background:
+    repeating-linear-gradient(0deg,  color-mix(in srgb, var(--material-wood) 2.5%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--material-wood) 2%,   transparent) 0 1px, transparent 1px 4px),
+    var(--bg);
+}
+
+/* ── Navigation: feine Maserung und Holzkante ────────────────── */
+:root[data-pages-style="stube"] #sidebar {
+  background:
+    repeating-linear-gradient(94deg, color-mix(in srgb, var(--material-wood) 6%, transparent) 0 2px, transparent 2px 10px),
+    var(--core-nav-bg);
+  border-right: 3px solid var(--stube-edge);
+  box-shadow: 3px 0 10px color-mix(in srgb, var(--shadow-tint) 10%, transparent);
+}
+:root[data-pages-style="stube"] #mobile-bottom-nav {
+  background:
+    repeating-linear-gradient(94deg, color-mix(in srgb, var(--material-wood) 6%, transparent) 0 2px, transparent 2px 10px),
+    var(--core-nav-bg);
+  border-top: 3px solid var(--stube-edge);
+}
+:root[data-pages-style="stube"] #sidebar .nav-btn.active {
+  box-shadow: 0 1px 0 var(--stube-rim) inset, 0 -2px 0 color-mix(in srgb, var(--shadow-tint) 18%, transparent) inset, 0 2px 5px color-mix(in srgb, var(--shadow-tint) 18%, transparent);
+}
+:root[data-pages-style="stube"] #brand-name { font-family: var(--font-heading); letter-spacing: 0; }
+
+/* ── Karten: Papier mit Stoffnaht ────────────────────────────── */
+/* Körnung als oberste Hintergrundebene, Naht als Outline nach innen
+   (folgt dem Eckenradius, liegt in der Kartenpolsterung). */
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel {
+  background:
+    var(--stube-grain),
+    var(--surface);
+  background-size: 180px 180px, auto;
+  border-radius: 20px;
+  box-shadow: var(--stube-shadow);
+  outline: 1.5px dashed var(--stube-seam);
+  outline-offset: -7px;
+}
+/* Kartenkopf: weiche Handschrift statt kleiner Versalien */
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel-header {
+  border-bottom: 1px dashed color-mix(in srgb, var(--border-strong) 70%, transparent);
+}
+:is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel-label {
+  font-family: var(--font-heading);
+  font-size: calc(17px * var(--core-font-scale) * var(--heading-font-scale));
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* Seitentitel in der Überschriften-Schrift */
+:root[data-pages-style="stube"] .view-title { letter-spacing: 0; }
+
+/* ── Knöpfe: weiches Leder ───────────────────────────────────── */
+:root[data-pages-style="stube"] .btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sage) 90%, var(--sheen)), var(--sage));
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--sheen) 28%, transparent) inset,
+    0 -2px 0 color-mix(in srgb, var(--shadow-tint) 20%, transparent) inset,
+    0 3px 6px color-mix(in srgb, var(--shadow-tint) 20%, transparent);
+}
+:root[data-pages-style="stube"] .btn-primary:hover {
+  background: linear-gradient(180deg, var(--sage), var(--sage-dark));
+}
+:root[data-pages-style="stube"] .btn-primary:active {
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--shadow-tint) 28%, transparent) inset;
+}
+
+/* ── Fortschritt: Stickerei ──────────────────────────────────── */
+/* Nur die Füllung bekommt eine Stichlinie darüber, Farbe und Breite
+   bleiben die der jeweiligen Anzeige. */
+:root[data-pages-style="stube"] :is(.sp-goal-fill, .budget-goal-fill, .daily-progress-fill, .b-garden-progress-fill, .detail-tile-bar-fill) {
+  background-image: repeating-linear-gradient(90deg, transparent 0 8px, color-mix(in srgb, var(--sheen) 26%, transparent) 8px 10px);
+}
+
+/* ── Heute: Lampenschein und Schnellnotiz mit Washi-Tape ─────── */
+[data-today-style="stube"] #view-today {
+  background: radial-gradient(60% 260px at 50% 0%, color-mix(in srgb, var(--material-gold) 14%, transparent), transparent 75%) top center / 100% 340px no-repeat;
+}
+[data-today-style="stube"][data-theme-family="dark"] #view-today {
+  background: radial-gradient(60% 260px at 50% 0%, color-mix(in srgb, var(--material-gold) 12%, transparent), transparent 75%) top center / 100% 340px no-repeat;
+}
+[data-today-style="stube"] #panel-quicknote {
+  position: relative;
+  overflow: visible;
+  background:
+    var(--stube-grain),
+    var(--quicknote-bg);
+  background-size: 180px 180px, auto;
+  outline: none;
+}
+[data-today-style="stube"] #panel-quicknote::before {
+  content: '';
+  position: absolute;
+  top: -9px; left: 50%;
+  width: 84px; height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--sheen) 22%, transparent) 6px 12px),
+    var(--stube-tape);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-tint) 18%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+[data-today-style="stube"] #panel-quicknote .panel-header { border-radius: 20px 20px 0 0; }
+
+/* ── Reizarm: keine Textur bei erhöhtem Kontrast ─────────────── */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root[data-pages-style="stube"] body { background: var(--bg); }
+  :root[data-pages-style="stube"] #sidebar,
+  :root[data-pages-style="stube"] #mobile-bottom-nav { background: var(--core-nav-bg); }
+  :is([data-today-style="stube"] #view-today, [data-pages-style="stube"] .view:not(#view-today)) .panel { background: var(--surface); outline: none; }
+  [data-today-style="stube"] #panel-quicknote { background: var(--quicknote-bg); }
+  [data-today-style="stube"] #view-today { background: none; }
+}
