@@ -11,9 +11,16 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.11.35';
+window.NOOK_VERSION = '2026.12.1';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.12.1',
+    date: '2026-12-01',
+    items: [
+      'Budget: Taschengeld kannst du jetzt als „erhalten“ markieren, auch früher als geplant. Abgerechnet wird bis zu diesem Tag, die Tage danach zählen zur nächsten Auszahlung. Du trägst ein, was du wirklich bekommen hast; Nook zeigt die Differenz und rechnet in „Verfügbar“ mit diesem Betrag. Ändern und Zurücknehmen geht jederzeit (die spätere Auszahlung zuerst), der Tag ist im Kalender mit 💰 markiert.',
+    ],
+  },
   {
     version: '2026.11.35',
     date: '2026-11-23',

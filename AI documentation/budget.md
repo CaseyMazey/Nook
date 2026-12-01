@@ -403,7 +403,20 @@ sein.
 
 # Taschengeld (optional)
 
-Persönliche Einnahme, die monatlich aus Tagessätzen berechnet wird (js/budget-taschengeld.js, Einstellungen im Zahnrad-Menü). Im Kalender des Fensters werden die Tage angeklickt, an denen man da ist und bezahlt wird; ein Monat mit markierten Tagen wird exakt daraus berechnet. Monate ohne Markierung werden mit den Regeln geschätzt (Freitag immer bezahlt, Heimfahrt-Wochenenden ohne Sa/So, Feiertage zählen wie ihr Wochentag). Sobald das Taschengeld als erhalten markiert ist, wird der Betrag des Monats fixiert. Der Auszahlungstag ist einstellbar (Standard: letzter Tag des Monats, sonst ein fester Tag 1–28); an diesem Tag zählt das Geld in Status, Karte „Verfügbar“ und Liquiditätsvorschau als eingegangen. Taschengeld ist kein Eintrag in budgetRecurring, sondern eine virtuelle Einnahme (`budgetIncomeSources()`).
+Persönliche Einnahme, die monatlich aus Tagessätzen berechnet wird (js/budget-taschengeld.js, Einstellungen im Zahnrad-Menü). Im Kalender des Fensters werden die Tage angeklickt, an denen man da ist und bezahlt wird; ein Monat mit markierten Tagen wird exakt daraus berechnet. Monate ohne Markierung werden mit den Regeln geschätzt (Freitag immer bezahlt, Heimfahrt-Wochenenden ohne Sa/So, Feiertage zählen wie ihr Wochentag). Der Auszahlungstag ist einstellbar (Standard: letzter Tag des Monats, sonst ein fester Tag 1–28); an diesem Tag zählt das Geld in Status, Karte „Verfügbar“ und Liquiditätsvorschau als eingegangen. Taschengeld ist kein Eintrag in budgetRecurring, sondern eine virtuelle Einnahme (`budgetIncomeSources()`).
+
+## Auszahlung als erhalten markieren (auch vorzeitig)
+
+js/budget-taschengeld-auszahlung.js. Der Dialog „Taschengeld erhalten“ öffnet sich über den Knopf unter der Taschengeld-Zeile in der Einnahmen-Karte, durch Klick auf die Zeile (auch in „Wiederkehrend“), über das ⓘ-Fenster oder unter dem Kalender (speichert vorher die Einstellungen). Er fragt Auszahlungstag (im Abrechnungsmonat, spätestens heute), erhaltenen Betrag (vorausgefüllt mit dem berechneten) und „Kontostand anpassen“ (Standard an; aus, wenn das Geld schon im Kontostand steckt).
+
+- **Abrechnungszeitraum:** vom Tag nach der Auszahlung des Vormonats (ohne vorzeitige Auszahlung: ab dem 1.) bis einschließlich Auszahlungstag (ohne Markierung: bis Monatsende). Die Tage danach zählen automatisch zur nächsten Auszahlung — sie werden nicht gespeichert, sondern abgeleitet.
+- **Ohne Markierung** rechnet auch bei festem Auszahlungstag (z. B. „am 25.“) weiter der ganze Kalendermonat; der Tag bestimmt nur, wann das Geld als eingegangen zählt. Erst die Markierung verschiebt Tage in den Folgemonat.
+- **Nach der Markierung** rechnet das Budget mit dem erhaltenen Betrag, der Monat gilt als erledigt (nicht mehr in „Offene Einnahmen“, „Tiefster Stand“, „Am Monatsende“) und der Betrag wird höchstens einmal auf den Kontostand gebucht. Ändern und Zurücknehmen rechnen die frühere Buchung zuerst zurück.
+- **Abweichung:** „Berechnet … · Erhalten … · Differenz …“ in Dialog, Einnahmen-Karte und ⓘ-Fenster. „Berechnet“ ist der Stand beim Speichern; spätere Änderungen an Sätzen oder Tagen ändern ihn nicht (erneutes Speichern rechnet neu).
+- **Kettenschutz:** Ist der Folgemonat schon erhalten, lässt sich der Auszahlungstag davor weder setzen, verschieben noch zurücknehmen, wenn sich dadurch der Zeitraum ändert (sonst gingen Tage verloren oder zählten doppelt). Reihenfolge: erst die spätere Auszahlung zurücknehmen. Den Betrag allein darf man immer korrigieren.
+- **Kalender:** gestrichelter bzw. farbiger Rahmen = Auszahlungstag laut Einstellung, 💰 = Auszahlung erhalten, schraffiert = zählt zur nächsten Auszahlung. Die Fußzeile nennt auch die Tage, die über die Monatsgrenze wandern.
+- **Daten:** `budgetTaschengeldPayouts` = `{ 'YYYY-MM': { date, amount, calculated, days, from, booked } }`. Altdaten (`budgetPaid` + `budgetTaschengeldActuals`) bleiben ohne Migration gültig: ganzer Monat, fixierter Betrag; im Dialog änderbar bzw. zurücknehmbar.
+- Tests: `node --test tests/*.test.js` (tests/budget-taschengeld.test.js).
 
 ---
 
@@ -496,7 +509,7 @@ Budget speichert unter anderem:
 - Pflanzen
 - Monatsdaten
 - Finanzgarten-Einstellungen
-- Taschengeld-Einstellungen und markierte Tage
+- Taschengeld-Einstellungen, markierte Tage und erhaltene Auszahlungen
 
 Alle Daten werden lokal gespeichert (Keys mit Präfix `budget…` plus `kontostand`, `finanzbaumLevels`, `sparplanerScenario`, `gardenActiveGoalId` — siehe `NOOK_DATA_GROUPS` in settings.js).
 
@@ -509,6 +522,7 @@ Budget ist auf mehrere Dateien aufgeteilt, die zusammen den Sub-Tab-Verbund bild
 - **budget.js** — Datenmodell-Kern, Monatsverwaltung, Berechnungen, Übersicht-Rendering, Finanzgarten, Sub-Tab-Switcher, Monatsrückblick, CSV-Export
 - **budget-schatzkammer.js** — Schatzkammer-Grafiken und -Namen für den RPG-Stil
 - **budget-taschengeld.js** — Taschengeld-Berechnung und Tage-Kalender
+- **budget-taschengeld-auszahlung.js** — Abrechnungszeitraum, Auszahlung markieren (vorzeitig oder regulär), erhaltener Betrag
 - **budget-sparziele.js** — Rendering der Sparziele (Datenquelle bleibt budgetGoals aus budget.js)
 - **budget-financing.js** — Finanzierungs-/Reservierungs-Engine ("Jedem Euro einen Job"), gemeinsamer Funding-Editor
 - **budget-debts.js** — Schulden/Raten

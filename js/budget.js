@@ -3,8 +3,8 @@
 // Kern des Budget-Moduls. Enthält Datenmodell, Helpers, Übersicht-
 // Rendering, Finanzgarten und den Sub-Tab-Switcher für alle Budget-Teile.
 // Lade-Reihenfolge (index.html): budget.js -> budget-schatzkammer.js ->
-// budget-taschengeld.js -> budget-sparziele.js -> budget-financing.js ->
-// budget-analysis.js -> budget-debts.js -> budget-sparprognose.js ->
+// budget-taschengeld.js -> budget-taschengeld-auszahlung.js ->
+// budget-sparziele.js -> budget-financing.js -> budget-analysis.js -> budget-debts.js -> budget-sparprognose.js ->
 // budget-sparplaene.js -> budget-import.js -> budget-abos.js -> budget-tipps.js (-> today-budget.js liest nur)
 // =========================
 
@@ -789,17 +789,16 @@ function renderMainCards(month, mk) {
     linkIds: fundedByIncome.has(i.id) ? [i.id] : [],
     linkTip: fundedByIncome.has(i.id) ? 'Bezahlt: ' + fundedByIncome.get(i.id).join(', ') : '',
     onToggle: () => {
+      // Taschengeld: Datum und tatsächlich erhaltener Betrag werden im Dialog
+      // erfasst, dort auch zurücknehmen (budget-taschengeld-auszahlung.js).
+      if (i.taschengeld) {
+        openTaschengeldPayoutModal(month.getFullYear(), month.getMonth()+1);
+        return;
+      }
       const nowPaid = !isRecurringPaid(i.id, mk);
       setRecurringPaid(i.id, mk, nowPaid);
       kontostand = (kontostand || 0) + (nowPaid ? i.amount : -i.amount);
       saveKontostand();
-      // Taschengeld: sobald als erhalten markiert, den aktuell berechneten
-      // Betrag für diesen Monat fixieren (siehe budget-taschengeld.js) —
-      // spätere Regeländerungen wirken sich dann nicht mehr rückwirkend aus.
-      if (i.taschengeld && typeof freezeTaschengeldMonth === 'function') {
-        if (nowPaid) freezeTaschengeldMonth(mk, i.amount);
-        else unfreezeTaschengeldMonth(mk);
-      }
       renderBudget();
     }
   }));
@@ -825,8 +824,13 @@ function renderMainCards(month, mk) {
       const rowEl = makeClickableRow(row.day, month.getMonth()+1, row.name, row.amount, '+', row.paid, row.onToggle, nameHtml);
       if (row.taschengeld && typeof addTaschengeldBreakdownButton === 'function') {
         addTaschengeldBreakdownButton(rowEl, month.getFullYear(), month.getMonth()+1);
+        rowEl.title = row.paid ? 'Auszahlung ändern' : 'Taschengeld erhalten';
       }
       incomeList.appendChild(rowEl);
+      // Darunter: Knopf „Taschengeld erhalten“ bzw. Abweichung vom berechneten Betrag
+      if (row.taschengeld && typeof tgAppendIncomeExtra === 'function') {
+        tgAppendIncomeExtra(incomeList, month.getFullYear(), month.getMonth()+1);
+      }
     });
   }
   incomeTotal.innerHTML = `<span class="b-main-total-label">Offen</span><span class="b-main-total-value income">+${fmtEuro(openIncome)}</span>`;
@@ -1137,18 +1141,17 @@ function renderRecurringList(mk) {
       if (r.taschengeld) {
         // Betrag kommt aus der Taschengeld-Berechnung: Bearbeiten öffnet deren
         // Einstellungen, Löschen gibt es hier nicht (Abschalten dort).
+        // Nach einer markierten Auszahlung: Tag und Abweichung statt „berechnet“
+        const payout = tgPayout(mkYear, mkMonth);
+        const diff = tgReceiptDiff(payout);
+        const chip = !payout ? 'Monatlich · berechnet'
+          : `Erhalten am ${tgShortDate(payout.date)}` + (diff ? ` · berechnet ${fmtEuro(payout.calculated)} · Differenz ${fmtEuroSigned(diff)}` : '');
         recList.appendChild(makeBudgetRow({
           name: r.name, amount: r.amount, type: 'income', priority: 'none', paid: recPaid,
-          subtitleHtml: '<span class="b-freq-chip monthly">Monatlich · berechnet</span>',
+          subtitleHtml: `<span class="b-freq-chip monthly">${chip}</span>`,
           onEdit: () => { if (typeof openTaschengeldSettingsModal === 'function') openTaschengeldSettingsModal(mkYear, mkMonth); },
-          onPaidToggle: () => {
-            const np = !recPaid; setRecurringPaid(r.id, mk, np);
-            kontostand = (kontostand || 0) + (np ? r.amount : -r.amount);
-            saveKontostand();
-            // Gleiche Regel wie in der Einnahmen-Karte: erhalten = Betrag fixieren
-            if (np) freezeTaschengeldMonth(mk, r.amount); else unfreezeTaschengeldMonth(mk);
-            renderBudget();
-          }
+          // Gleiche Regel wie in der Einnahmen-Karte: Dialog statt Sofort-Haken
+          onPaidToggle: () => openTaschengeldPayoutModal(mkYear, mkMonth)
         }));
         return;
       }
