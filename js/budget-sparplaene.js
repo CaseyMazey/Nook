@@ -259,6 +259,15 @@ function sparplanCurrentAmount(plan){
   // ausschließlich über die eigenen, abgehakten Raten.
   return round2(plan.entries.filter(e => e.done).reduce((s, e) => s + e.amount, 0));
 }
+// Was beim Verteilen eines Zielbetrags auf künftige Raten schon als gespart
+// zählt. Bei verknüpftem Sparziel ist dessen Stand maßgeblich (er enthält
+// auch erledigte Raten und Einzahlungen direkt am Ziel). Die erledigten
+// Raten bleiben die Untergrenze, etwa wenn die Verknüpfung gewechselt wurde.
+function sparplanAlreadySaved(doneEntries, goalId){
+  const done = doneEntries.reduce((s, e) => s + e.amount, 0);
+  const goal = goalId ? budgetGoals.find(g => g.id === goalId) : null;
+  return round2(Math.max(done, goal ? goal.current || 0 : 0));
+}
 function sparplanNextEntry(plan){
   return sparplanOrderedEntries(plan, false)[0] || null;
 }
@@ -551,12 +560,14 @@ document.querySelectorAll('#sparplan-wizard-step-link [data-goalmode]').forEach(
     document.getElementById('spw-goal-funding-new').classList.toggle('hidden', spwGoalMode !== 'new');
     document.getElementById('spw-goal-reserve-row').classList.toggle('hidden', spwGoalMode !== 'new');
     if (spwGoalMode === 'existing') { renderSpwGoalSelect(); renderSpwGoalFundingExisting(); applyGoalDefaultsToWizard(); }
+    updateSpwTargetPreview();
   });
 });
 document.getElementById('spw-goal-select').addEventListener('change', e => {
   spwGoalId = e.target.value || null;
   renderSpwGoalFundingExisting();
   applyGoalDefaultsToWizard();
+  updateSpwTargetPreview();
 });
 ['must','need','want'].forEach(p => {
   const btn = document.getElementById(`spw-goal-prio-${p}`);
@@ -626,9 +637,16 @@ function updateSpwTargetPreview() {
   const end    = document.getElementById('spw-target-end').value;
   const interval = document.getElementById('spw-target-interval').value;
   if (!amount || amount <= 0 || !start || !end) { previewEl.textContent = ''; return; }
-  const dates = sparplanGenerateDates(start, end, interval);
+  // Genauso rechnen wie beim Speichern: Erledigtes und Gespartes abziehen.
+  const editPlan = spwEditingPlanId ? getSparplanById(spwEditingPlanId) : null;
+  const doneEntries = editPlan ? editPlan.entries.filter(e => e.done) : [];
+  const doneDates = new Set(doneEntries.map(e => e.date));
+  const dates = sparplanGenerateDates(start, end, interval).filter(d => !doneDates.has(sparplanDateStr(d)));
   if (!dates.length) { previewEl.textContent = ''; return; }
-  const amounts = sparplanDistribute(dates.length, round2(amount), spwMethod);
+  const saved = sparplanAlreadySaved(doneEntries, spwGoalMode === 'existing' ? spwGoalId : null);
+  const remaining = round2(Math.max(0, round2(amount) - saved));
+  if (remaining <= 0.005) { previewEl.textContent = 'Zielbetrag ist schon erreicht.'; return; }
+  const amounts = sparplanDistribute(dates.length, remaining, spwMethod);
   previewEl.innerHTML = spwMethod === 'constant'
     ? `${dates.length} Rate(n) à ${fmtEuro(amounts[0])}`
     : `${dates.length} Rate(n) von ${fmtEuro(amounts[0])} bis ${fmtEuro(amounts[amounts.length - 1])}`;
@@ -817,6 +835,7 @@ function openSparplanWizard(editPlan = null) {
       if (sel) sel.value = editPlan.goalId;
       spwGoalId = editPlan.goalId;
       renderSpwGoalFundingExisting();
+      if (spwVariant === 'target') updateSpwTargetPreview();
     }
 
     showSpwStep(spwVariant);
@@ -947,11 +966,11 @@ document.getElementById('sparplan-wizard-save').addEventListener('click', () => 
       hubAlert('Angaben fehlen', 'Bitte Name, Zielbetrag sowie ein gültiges Start- und Zieldatum angeben.'); return;
     }
     const dates = sparplanGenerateDates(start, end, interval).filter(d => !doneDateStrs.has(sparplanDateStr(d)));
-    // Bereits eingezahlte Raten zählen auf den Zielbetrag — nur der REST
+    // Bereits Gespartes (Raten oder Stand des Sparziels) zählt auf den Zielbetrag — nur der REST
     // wird auf die neu erzeugten künftigen Termine verteilt. Ist der Rest
     // bereits gedeckt (z. B. Zielbetrag beim Bearbeiten gesenkt), entstehen
     // keine neuen Raten mehr.
-    const alreadySaved = round2(doneEntries.reduce((s, e) => s + e.amount, 0));
+    const alreadySaved = sparplanAlreadySaved(doneEntries, spwGoalMode === 'existing' ? spwGoalId : null);
     const remaining = round2(Math.max(0, round2(amount) - alreadySaved));
     const freshEntries = remaining > 0.005
       ? sparplanBuildEntries(dates, sparplanDistribute(dates.length, remaining, spwMethod))

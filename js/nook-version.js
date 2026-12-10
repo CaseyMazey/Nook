@@ -11,9 +11,17 @@
 // die neuesten.
 // =========================
 
-window.NOOK_VERSION = '2026.12.1';
+window.NOOK_VERSION = '2026.12.2';
 
 window.NOOK_CHANGELOG = [
+  {
+    version: '2026.12.2',
+    date: '2026-12-10',
+    items: [
+      'Budget: Auf Laptop-Bildschirmen sind oben wieder alle Bereiche sichtbar und anklickbar. Die Leiste (Übersicht bis Schulden) hat jetzt eine eigene Zeile.',
+      'Sparpläne: Was beim verknüpften Sparziel schon gespart ist, wird jetzt von den Raten abgezogen. Bestehende Pläne einmal bearbeiten und speichern, dann rechnen sie neu.',
+    ],
+  },
   {
     version: '2026.12.1',
     date: '2026-12-01',

@@ -191,6 +191,7 @@
   gap: 24px;
 }
 #budget-title-block { min-width: 0; }
+#budget-subtab-row { grid-column: 1 / -1; grid-row: 2; min-width: 0; margin-top: -14px; }
 #budget-ks-group { justify-self: center; display: flex; align-items: stretch; gap: 10px; }
 
 /* Schnell-Eintrag (einmalige Ein-/Ausgabe) direkt neben dem Kontostand */
@@ -279,7 +280,8 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
-  padding-top: 6px;
+  /* Platz für den Menü-Button oben rechts */
+  margin-right: 48px;
 }
 
 /* ── Zahnrad-Button: Kopfzeilen-Menü (Finanzbaum-Konfig + Archiv) ── */
@@ -1835,7 +1837,8 @@
      der rechten Spalte passt ab hier nicht mehr nebeneinander. */
   #budget-header { grid-template-columns: 1fr; gap: 14px; }
   #budget-ks-group { justify-self: flex-start; }
-  #budget-actions { justify-self: stretch; flex-wrap: wrap; padding-top: 0; }
+  #budget-actions { justify-self: stretch; flex-wrap: wrap; margin-right: 0; }
+  #budget-subtab-row { grid-row: auto; margin-top: -8px; }
 
   /* 3 gleich breite Summary-Karten -> 2, dritte rutscht in eigene Zeile */
   #budget-main-cards { grid-template-columns: repeat(2, 1fr); }

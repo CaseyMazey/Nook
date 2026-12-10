@@ -1117,16 +1117,18 @@
             <div id="budget-title-block">
               <h1>Budget</h1>
               <p>Deine Übersicht. Deine Sicherheit.</p>
-              <div class="sp-subtab-row">
-                <div class="sp-subtab-switch" id="budget-subtab-switch">
-                  <button class="sp-subtab-btn active" id="budget-subtab-btn-budget" data-subtab="budget">Übersicht</button>
-                  <button class="sp-subtab-btn" id="budget-subtab-btn-sparziele" data-subtab="sparziele">Finanzierung</button>
-                  <button class="sp-subtab-btn" id="budget-subtab-btn-sparplan" data-subtab="sparplan">Prognose</button>
-                  <button class="sp-subtab-btn" id="budget-subtab-btn-sparplaene" data-subtab="sparplaene">Sparpläne</button>
-                  <button class="sp-subtab-btn" id="budget-subtab-btn-schulden" data-subtab="schulden">Schulden</button>
-                </div>
-                <button class="sp-savedby-trigger hidden" id="sparplan-savedby-btn" title="Gespart bis... — kleine Zusatzrechnung, unabhängig von deinen Sparzielen">⭐ Gespart bis...</button>
+            </div>
+            <!-- Untertabs: eigene Zeile über die volle Breite, damit sie auf
+                 Laptop-Bildschirmen nicht in der linken Spalte abgeschnitten werden -->
+            <div class="sp-subtab-row" id="budget-subtab-row">
+              <div class="sp-subtab-switch" id="budget-subtab-switch">
+                <button class="sp-subtab-btn active" id="budget-subtab-btn-budget" data-subtab="budget">Übersicht</button>
+                <button class="sp-subtab-btn" id="budget-subtab-btn-sparziele" data-subtab="sparziele">Finanzierung</button>
+                <button class="sp-subtab-btn" id="budget-subtab-btn-sparplan" data-subtab="sparplan">Prognose</button>
+                <button class="sp-subtab-btn" id="budget-subtab-btn-sparplaene" data-subtab="sparplaene">Sparpläne</button>
+                <button class="sp-subtab-btn" id="budget-subtab-btn-schulden" data-subtab="schulden">Schulden</button>
               </div>
+              <button class="sp-savedby-trigger hidden" id="sparplan-savedby-btn" title="Gespart bis... — kleine Zusatzrechnung, unabhängig von deinen Sparzielen">⭐ Gespart bis...</button>
             </div>
             <!-- Kontostand + Schnell-Eintrag: oben, damit man auf dem Handy
                  nicht bis zu "Einmalige Buchungen" scrollen muss -->
